@@ -1,10 +1,8 @@
 /* ============================================================
-   SAZON STREET — style.css
+   JWHITE — style.css
    ============================================================ */
-
-
 /* ------------------------------------------------------------
-   1. CSS VARIABLES 
+   1. CSS VARIABLES
    ------------------------------------------------------------ */
 :root {
   --cream:      #FAF6EF;
@@ -14,14 +12,11 @@
   --gold-light: #F0C87A;
   --warm-gray:  #8A7B6F;
   --card-bg:    #FFF8F0;
-
   --font-serif: 'Playfair Display', Georgia, serif;
   --font-sans:  'DM Sans', system-ui, sans-serif;
-
   --radius-sm:  0.4rem;
   --radius-md:  1rem;
   --radius-lg:  1.2rem;
-
   --transition: 0.2s ease;
 }
 
@@ -36,6 +31,7 @@
 }
 
 html {
+  scroll-padding-top: 5rem;
   scroll-behavior: smooth; /* smooth scrolling when clicking nav links */
 }
 
@@ -57,9 +53,8 @@ a {
   text-decoration: none;
 }
 
-
 /* ------------------------------------------------------------
-   NAV
+   3. NAV
    ------------------------------------------------------------ */
 nav {
   position: sticky;       /* sticks to the top as you scroll */
@@ -167,11 +162,9 @@ nav.scrolled {
   align-self: flex-end;
 }
 
-
 /* ------------------------------------------------------------
    4. REUSABLES
    ------------------------------------------------------------ */
-
 /* Primary filled button */
 .btn-primary {
   display: inline-block;
@@ -283,7 +276,6 @@ nav.scrolled {
   flex-wrap: wrap;
 }
 
-
 /* ------------------------------------------------------------
    5. HERO SECTION
    ------------------------------------------------------------ */
@@ -373,9 +365,8 @@ nav.scrolled {
   z-index: 2;
 }
 
-.badge-top    { top: 10%; right: -10%; animation-delay: 0.5s; }
-.badge-bottom { bottom: 18%; left: -8%; animation-delay: 1.2s; }
-
+.badge-top    { top: 10%; right: max(-10%, -2rem); animation-delay: 0.5s; }
+.badge-bottom { bottom: 18%; left: max(-8%, -2rem); animation-delay: 1.2s; }
 @keyframes floatBadge {
   0%, 100% { transform: translateY(0); }
   50%       { transform: translateY(-8px); }
@@ -392,7 +383,6 @@ nav.scrolled {
   font-size: 0.72rem;
 }
 
-
 /* ------------------------------------------------------------
    6. MENU SECTION
    ------------------------------------------------------------ */
@@ -406,20 +396,28 @@ nav.scrolled {
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--brown);
-  margin: 6rem 0 1.25rem;
+  margin: 2.75rem 0 1.25rem;
   padding-bottom: 0.9rem;
   border-bottom: 1px solid var(--gold);
 }
 
-/* CSS Grid: auto-fills columns, each at least 260px wide */
+.menu-section > .divider + .menu-category-title {
+  margin-top: 1.5rem;
+}
+
+/* Keep the same column widths across all menu categories. */
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
   gap: 1.5rem;
-  margin-top: 3rem;
 }
 
 .menu-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   background: var(--card-bg);
   border: 1px solid rgba(107, 61, 46, 0.1);
   border-radius: var(--radius-lg);
@@ -436,9 +434,14 @@ nav.scrolled {
   width: 100%;
   height: 180px;
   object-fit: cover;
+  flex-shrink: 0;
 }
 
 .menu-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
   padding: 1.25rem 1.5rem 1.5rem;
 }
 
@@ -461,6 +464,9 @@ nav.scrolled {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: auto;
 }
 
 .price {
@@ -468,7 +474,6 @@ nav.scrolled {
   font-size: 1rem;
   color: var(--brown);
 }
-
 
 /* ------------------------------------------------------------
    7. ABOUT SECTION
@@ -486,7 +491,6 @@ nav.scrolled {
 .about .section-tag  { color: var(--gold-light); }
 .about .section-title { color: #FFF8F0; }
 .about .section-sub   { color: rgba(255, 248, 240, 0.6); }
-
 .about-stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -522,7 +526,6 @@ nav.scrolled {
   border: 4px solid var(--gold);
 }
 
-
 /* ------------------------------------------------------------
    8. CATERING SECTION
    ------------------------------------------------------------ */
@@ -535,10 +538,14 @@ nav.scrolled {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 1.5rem;
-  margin-top: 3rem;
+  align-items: stretch;
+  margin-top: 1.5rem;
 }
 
 .catering-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   background: var(--card-bg);
   border: 1px solid rgba(107, 61, 46, 0.12);
   border-radius: var(--radius-md);
@@ -555,9 +562,11 @@ nav.scrolled {
   width: 100%;
   height: 160px;
   object-fit: cover;
+  flex-shrink: 0;
 }
 
 .catering-card-body {
+  flex: 1;
   padding: 1.2rem 1.4rem 1.5rem;
 }
 
@@ -580,7 +589,6 @@ nav.scrolled {
   text-align: center;
 }
 
-
 /* ------------------------------------------------------------
    9. CONTACT SECTION
    ------------------------------------------------------------ */
@@ -592,9 +600,7 @@ nav.scrolled {
 }
 
 .contact-tag { color: var(--gold-light); }
-
 .contact .section-title { color: #FFF8F0; margin-bottom: 0.75rem; }
-
 .contact-sub {
   color: rgba(255, 248, 240, 0.65);
   margin: 0 auto 2.5rem;
@@ -617,6 +623,8 @@ nav.scrolled {
   border-radius: 3rem;
   padding: 0.75rem 1.4rem;
   font-size: 0.9rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   color: rgba(255, 248, 240, 0.9);
   transition: background var(--transition);
 }
@@ -636,7 +644,7 @@ nav.scrolled {
 
 .contact-form input {
   flex: 1;
-  min-width: 200px;
+  min-width: min(200px, 100%);
   padding: 0.85rem 1.2rem;
   border-radius: var(--radius-sm);
   border: 1px solid rgba(255, 248, 240, 0.25);
@@ -669,7 +677,6 @@ nav.scrolled {
   display: block;
 }
 
-
 /* ------------------------------------------------------------
    10. FOOTER
    ------------------------------------------------------------ */
@@ -685,62 +692,71 @@ footer span {
   color: var(--gold);
 }
 
-
 /* ------------------------------------------------------------
    11. RESPONSIVE (MOBILE)
        Styles inside @media only apply below 768px wide.
    ------------------------------------------------------------ */
-@media (max-width: 768px) {
+@media (max-width: 960px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
+@media (max-width: 768px) {
   nav {
     padding: 1rem 1.5rem;
   }
-
   /* Hide desktop nav links, show hamburger */
   .nav-links {
     display: none;
   }
-
   .nav-hamburger {
     display: block;
   }
-
   /* Stack hero vertically */
   .hero {
     grid-template-columns: 1fr;
     padding: 6rem 1.5rem 3rem;
     text-align: center;
   }
-
   .hero p {
     margin: 0 auto 2rem;
   }
-
   .btn-row {
     justify-content: center;
   }
-
   /* Hide floating hero visual on mobile */
   .hero-visual {
     display: none;
   }
-
   /* Stack about section vertically */
   .about {
     grid-template-columns: 1fr;
     padding: 3rem 1.5rem;
   }
-
   /* Stack catering cards vertically */
   .catering-grid {
     grid-template-columns: 1fr;
   }
-
   /* Reduce padding on all sections */
   section,
   .menu-section,
   .catering-section,
   .contact {
     padding: 3.5rem 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .menu-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+  }
+  .menu-category-title {
+    margin-top: 2.25rem;
+  }
+  .contact-form input,
+  .contact-form .btn-light {
+    flex-basis: 100%;
   }
 }
