@@ -21,11 +21,12 @@
       <li><a href="#catering">Catering</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="nav-hamburger" id="hamburger" aria-label="Open menu">&#9776;</button>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobileNav" aria-expanded="false">&#9776;</button>
   </nav>
 
   <!-- Mobile nav drawer -->
-  <div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop" aria-hidden="true"></div>
+  <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true" inert>
     <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">&times;</button>
     <ul>
       <li><a href="#menu" class="mobile-nav-link">Menu</a></li>
@@ -73,8 +74,14 @@
     <p class="section-sub">Everything is prepared fresh — no frozen shortcuts, no cutting corners. Just real food that hits.</p>
     <div class="divider"></div>
 
+    <div class="menu-jump-links" aria-label="Menu categories">
+      <a href="#breakfast">🍳 Breakfast</a>
+      <a href="#mains">🍽️ Mains</a>
+      <a href="#sides">🥗 Sides</a>
+    </div>
+
     <!-- ===================== BREAKFAST ===================== -->
-    <h3 class="menu-category-title">🍳 Breakfast</h3>
+    <h3 class="menu-category-title" id="breakfast">🍳 Breakfast</h3>
     <div class="menu-grid">
       <div class="menu-card">
         <img class="menu-card-img" src="assets/quiche.jpg" alt="Quiche" />
@@ -114,7 +121,7 @@
     </div>
 
     <!-- ===================== MAINS ===================== -->
-    <h3 class="menu-category-title">🍽️ Mains</h3>
+    <h3 class="menu-category-title" id="mains">🍽️ Mains</h3>
     <div class="menu-grid">
       <div class="menu-card">
         <img class="menu-card-img" src="assets/ribs.png" alt="Half Rack of Ribs" />
@@ -226,7 +233,7 @@
     </div>
 
     <!-- ===================== SIDES ===================== -->
-    <h3 class="menu-category-title">🥗 Sides</h3>
+    <h3 class="menu-category-title" id="sides">🥗 Sides</h3>
     <div class="menu-grid">
       <div class="menu-card">
         <img class="menu-card-img" src="assets/corn.jpg" alt="Corn" />
@@ -353,17 +360,18 @@
     </div>
 
     <form class="contact-form" id="contactForm">
-      <input type="text" name="name" placeholder="Your name" required />
-      <input type="text" name="contact" placeholder="Phone or email" required />
+      <input type="text" name="name" autocomplete="name" aria-label="Your name" placeholder="Your name" required />
+      <input type="text" name="contact" aria-label="Phone or email" placeholder="Phone or email" required />
       <button type="submit" class="btn-light">Send Message</button>
     </form>
 
-    <p class="form-success" id="formSuccess">Thanks! We'll be in touch soon. 🍽️</p>
+    <p class="form-success" id="formSuccess" role="status">Online messaging is not connected yet. Please call or email us to place your order.</p>
   </section>
 
   <!-- ===================== FOOTER ===================== -->
   <footer>
     <p>© 2026 <span>JWhite</span>. Made with love. All rights reserved.</p>
+    <p class="developer-credit">Designed &amp; developed by <span>@kiko-lprh</span></p>
   </footer>
 
   <script src="main.js"></script>

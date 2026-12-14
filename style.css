@@ -692,6 +692,18 @@ footer span {
   color: var(--gold);
 }
 
+/* Subtle website developer credit */
+.developer-credit {
+  margin-top: 0.55rem;
+  font-size: 0.75rem;
+  color: rgba(255, 248, 240, 0.65);
+}
+
+.developer-credit span {
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
 /* ------------------------------------------------------------
    11. RESPONSIVE (MOBILE)
        Styles inside @media only apply below 768px wide.
@@ -725,9 +737,9 @@ footer span {
   .btn-row {
     justify-content: center;
   }
-  /* Hide floating hero visual on mobile */
+  /* Keep the desktop hero artwork on mobile. */
   .hero-visual {
-    display: none;
+    display: flex;
   }
   /* Stack about section vertically */
   .about {
@@ -759,4 +771,83 @@ footer span {
   .contact-form .btn-light {
     flex-basis: 100%;
   }
+}
+
+/* ------------------------------------------------------------
+   12. MOBILE REFINEMENTS AND INTERACTION
+   Original palette, typography, card treatment and desktop layout.
+   ------------------------------------------------------------ */
+.menu-jump-links, .mobile-nav-backdrop { display: none; }
+.nav-links a.active, .mobile-nav-link.active { color: var(--brown); }
+.reveal-pending { opacity: 0; translate: 0 16px; }
+.reveal-visible { animation: reveal-in 0.45s ease both; }
+@keyframes reveal-in {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+:where(a, button):focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (max-width: 768px) {
+  nav { padding: 0.65rem 1.25rem; }
+  .nav-hamburger, .mobile-nav-close { min-width: 44px; min-height: 44px; }
+  .mobile-nav {
+    display: flex;
+    visibility: hidden;
+    width: min(300px, 88vw);
+    height: 100%; height: 100dvh;
+    overflow-y: auto;
+    transition: transform 0.3s ease, visibility 0.3s;
+  }
+  .mobile-nav.open { visibility: visible; }
+  .mobile-nav-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 190;
+    background: rgba(28, 20, 16, 0.42); opacity: 0; visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s;
+  }
+  .mobile-nav-backdrop.open { opacity: 1; visibility: visible; }
+  .mobile-nav ul { gap: 0.5rem; margin-top: 1rem; }
+  .mobile-nav-link { display: block; padding: 0.8rem 0; border-bottom: 1px solid rgba(107,61,46,0.12); }
+  .hero { min-height: 0; padding: 2.75rem 1.25rem 2.5rem; gap: 1.5rem; }
+  .hero-tag { margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2.45rem, 8.5vw, 3.6rem); margin-bottom: 0.85rem; }
+  .hero p { font-size: 0.98rem; line-height: 1.65; margin: 0 auto 1.35rem; }
+  .hero .btn-row { gap: 0.8rem 1.2rem; }
+  .hero-visual { width: min(100%, 440px); margin: 0 auto; padding: 1rem 0; }
+  .hero-photo { width: clamp(180px, 61vw, 290px); height: auto; aspect-ratio: 1; border-width: 5px; }
+  .badge-float { font-size: 0.72rem; padding: 0.45rem 0.65rem; border-radius: 0.75rem; line-height: 1.35; text-align: left; }
+  .badge-top { top: 12%; right: 0; }
+  .badge-bottom { bottom: 8%; left: 0; }
+  .badge-icon { font-size: 1rem; }
+  .badge-label { font-size: 0.65rem; }
+  .menu-section, .catering-section, .contact, .about { padding: 3rem 1.25rem; }
+  .menu-section { border-top: 1px solid rgba(107,61,46,0.1); }
+  .menu-jump-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 1.5rem; }
+  .menu-jump-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.45rem 0.8rem; border: 1px solid var(--gold-light); border-radius: 2rem; color: var(--brown); background: var(--card-bg); font-size: 0.82rem; font-weight: 500; }
+  .menu-category-title { margin: 2rem 0 1rem; }
+  .menu-grid, .catering-grid { gap: 1rem; }
+  .menu-card-img { height: clamp(160px, 46vw, 230px); }
+  .menu-card-body { padding: 1rem 1.15rem 1.15rem; }
+  .about { gap: 1.75rem; }
+  .about-stats { gap: 0.75rem; margin-top: 1.5rem; }
+  .stat-box { padding: 1rem; }
+  .stat-num { font-size: 1.85rem; }
+  .catering-grid { margin-top: 1.5rem; }
+  .catering-card-img { height: clamp(170px, 46vw, 240px); }
+  .contact-methods { gap: 0.65rem; margin-bottom: 1.75rem; }
+  .contact-chip { justify-content: center; width: min(100%, 420px); }
+  .contact-form input { font-size: 1rem; }
+  footer { padding: 1.75rem 1.25rem; }
+}
+@media (max-width: 360px) {
+  .hero h1 { font-size: 2.2rem; }
+  .badge-float { padding: 0.4rem 0.5rem; font-size: 0.66rem; }
+  .menu-jump-links { gap: 0.35rem; }
+  .menu-jump-links a { padding-inline: 0.55rem; font-size: 0.75rem; }
+}
+@media (hover: none) {
+  .menu-card:hover, .catering-card:hover, .btn-primary:hover, .btn-light:hover { transform: none; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal-pending { opacity: 1; translate: none; }
 }

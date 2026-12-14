@@ -1,5 +1,5 @@
 // ============================================================
-//  SAZON STREET — main.js
+//  JWHITE — main.js
 //  All interactive behavior for the website.
 // ============================================================
 
@@ -35,25 +35,46 @@ document.addEventListener('DOMContentLoaded', function () {
   const mobileClose  = document.getElementById('mobileNavClose');
   const mobileLinks  = document.querySelectorAll('.mobile-nav-link');
 
-  // Open drawer
+  const backdrop = document.getElementById('mobileNavBackdrop');
+  const mobileViewport = window.matchMedia('(max-width: 768px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   hamburger.addEventListener('click', function () {
+    mobileNav.inert = false;
+    mobileNav.setAttribute('aria-hidden', 'false');
+    hamburger.setAttribute('aria-expanded', 'true');
     mobileNav.classList.add('open');
-    document.body.style.overflow = 'hidden'; // prevent background scroll
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    mobileClose.focus();
   });
 
-  // Close drawer via X button
-  mobileClose.addEventListener('click', closeMobileNav);
-
-  // Close drawer when a link is tapped
-  mobileLinks.forEach(function (link) {
-    link.addEventListener('click', closeMobileNav);
+  mobileClose.addEventListener('click', () => closeMobileNav(true));
+  backdrop.addEventListener('click', () => closeMobileNav(true));
+  mobileLinks.forEach(link => link.addEventListener('click', () => closeMobileNav(false)));
+  mobileViewport.addEventListener('change', e => { if (!e.matches) closeMobileNav(false); });
+  document.addEventListener('keydown', function (e) {
+    if (!mobileNav.classList.contains('open')) return;
+    if (e.key === 'Escape') closeMobileNav(true);
+    if (e.key === 'Tab') {
+      const focusable = [mobileClose, ...mobileLinks];
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
-
-  function closeMobileNav() {
+  function closeMobileNav(restoreFocus) {
+    if (mobileNav.contains(document.activeElement)) {
+      if (restoreFocus && mobileViewport.matches) hamburger.focus();
+      else document.activeElement.blur();
+    }
     mobileNav.classList.remove('open');
-    document.body.style.overflow = ''; // restore scrolling
+    backdrop.classList.remove('open');
+    mobileNav.inert = true;
+    mobileNav.setAttribute('aria-hidden', 'true');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
   }
-
 
   // ----------------------------------------------------------
   //  4. SMOOTH SCROLL FOR NAV LINKS
@@ -72,7 +93,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const navHeight = navbar.offsetHeight;
         const targetTop = target.getBoundingClientRect().top + window.scrollY - navHeight - 16;
 
-        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        window.scrollTo({ top: targetTop, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
       }
     });
   });
@@ -101,7 +122,6 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       // Hide the form and show success message
-      contactForm.style.display = 'none';
       formSuccess.classList.add('visible');
 
       // --- TO CONNECT A REAL EMAIL SERVICE ---
@@ -128,31 +148,22 @@ document.addEventListener('DOMContentLoaded', function () {
     '.menu-card, .catering-card, .stat-box, .section-title'
   );
 
-  // Start all elements as invisible and slightly shifted down
-  revealElements.forEach(function (el) {
-    el.style.opacity   = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-  });
-
-  // Watch when elements enter the viewport
-  const observer = new IntersectionObserver(
-    function (entries) {
+  // Reveal once using CSS classes, without overriding hover transforms.
+  if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    const observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity   = '1';
-          entry.target.style.transform = 'translateY(0)';
-          observer.unobserve(entry.target); // stop watching once revealed
-        }
+        if (!entry.isIntersecting) return;
+        entry.target.classList.remove('reveal-pending');
+        entry.target.classList.add('reveal-visible');
+        observer.unobserve(entry.target);
       });
-    },
-    { threshold: 0.15 } // trigger when 15% of the element is visible
-  );
-
-  revealElements.forEach(function (el) {
-    observer.observe(el);
-  });
-
+    }, { threshold: 0.06, rootMargin: '0px 0px 16px 0px' });
+    revealElements.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add('reveal-pending');
+      observer.observe(el);
+    });
+  }
 
   // ----------------------------------------------------------
   //  7. ACTIVE NAV LINK HIGHLIGHT
@@ -160,7 +171,7 @@ document.addEventListener('DOMContentLoaded', function () {
   //     in view as the user scrolls down the page.
   // ----------------------------------------------------------
   const sections  = document.querySelectorAll('section[id]');
-  const navAnchors = document.querySelectorAll('.nav-links a');
+  const navAnchors = document.querySelectorAll('.nav-links a, .mobile-nav-link');
 
   window.addEventListener('scroll', function () {
     let currentSection = '';
@@ -173,10 +184,10 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     navAnchors.forEach(function (anchor) {
-      anchor.style.color = '';            // reset all to default
-      if (anchor.getAttribute('href') === '#' + currentSection) {
-        anchor.style.color = '#6B3D2E';  // highlight active link (--brown)
-      }
+      const active = anchor.getAttribute('href') === '#' + currentSection;
+      anchor.classList.toggle('active', active);
+      if (active) anchor.setAttribute('aria-current', 'location');
+      else anchor.removeAttribute('aria-current');
     });
   });
 
