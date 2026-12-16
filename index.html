@@ -1,14 +1,12 @@
-<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>JWhite — Homemade Food &amp; Catering</title>
+  <title>JWhite — Homemade Food & Catering</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-
 </head>
 <body>
 
@@ -17,21 +15,20 @@
     <div class="nav-logo">J<span>W</span></div>
     <ul class="nav-links">
       <li><a href="#menu">Menu</a></li>
-      <li><a href="#about">About</a></li>
       <li><a href="#catering">Catering</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-controls="mobileNav" aria-expanded="false">&#9776;</button>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu">&#9776;</button>
   </nav>
 
   <!-- Mobile nav drawer -->
-  <div class="mobile-nav-backdrop" id="mobileNavBackdrop" aria-hidden="true"></div>
-  <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" aria-hidden="true" inert>
+  <div class="mobile-nav" id="mobileNav">
     <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">&times;</button>
     <ul>
       <li><a href="#menu" class="mobile-nav-link">Menu</a></li>
-      <li><a href="#about" class="mobile-nav-link">About</a></li>
       <li><a href="#catering" class="mobile-nav-link">Catering</a></li>
+      <li><a href="#about" class="mobile-nav-link">About</a></li>
       <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
     </ul>
   </div>
@@ -74,60 +71,56 @@
     <p class="section-sub">Everything is prepared fresh — no frozen shortcuts, no cutting corners. Just real food that hits.</p>
     <div class="divider"></div>
 
-    <div class="menu-jump-links" aria-label="Menu categories">
-      <a href="#breakfast">🍳 Breakfast</a>
-      <a href="#mains">🍽️ Mains</a>
-      <a href="#sides">🥗 Sides</a>
+    <!-- ===================== BREAKFAST MENU SECTION ===================== -->
+     <h3 class="menu-category-title">🍳 Breakfast</h3>
+    <div class="menu-grid" >
+        <div class="menu-card">
+        <img class="menu-card-img" src="assets/quiche.jpg" alt="ribs" />
+        <div class="menu-card-body">
+          <div class="menu-card-name">Quiche </div>
+          <div class="menu-card-desc">This is placeholder text for a dish and can be replaced with a real food description later.</div>
+          <div class="menu-card-footer">
+            <span class="price">$6</span>
+            <span class="tag-pill">Fan Favorite</span>
+          </div>
+        </div>
+      </div>
+
+        <div class="menu-card">
+        <img class="menu-card-img" src="assets/bacon croissants.jpg" alt="ribs" />
+        <div class="menu-card-body">
+          <div class="menu-card-name">Bacon Egg and Cheese Croissants</div>
+          <div class="menu-card-desc">This is placeholder text for a dish and can be replaced with a real food description later.</div>
+          <div class="menu-card-footer">
+            <span class="price">$6</span>
+            <span class="tag-pill">Fan Favorite</span>
+          </div>
+        </div>
+      </div>
+
+        <div class="menu-card">
+        <img class="menu-card-img" src="assets/happy cakes.jpg" alt="ribs" />
+        <div class="menu-card-body">
+          <div class="menu-card-name">Happy Cakes </div>
+          <div class="menu-card-desc">This is placeholder text for a dish and can be replaced with a real food description later.</div>
+          <div class="menu-card-footer">
+            <span class="price">$6</span>
+            <span class="tag-pill">Fan Favorite</span>
+          </div>
+        </div>
+      </div>
+
     </div>
 
-    <!-- ===================== BREAKFAST ===================== -->
-    <h3 class="menu-category-title" id="breakfast">🍳 Breakfast</h3>
-    <div class="menu-grid">
-      <div class="menu-card">
-        <img class="menu-card-img" src="assets/quiche.jpg" alt="Quiche" />
-        <div class="menu-card-body">
-          <div class="menu-card-name">Quiche</div>
-          <div class="menu-card-desc">A savory egg filling baked in a golden pastry crust, perfect for a satisfying start to your day.</div>
-          <div class="menu-card-footer">
-            <span class="price">$6</span>
-            <span class="tag-pill">Fan Favorite</span>
-          </div>
-        </div>
-      </div>
+      <!-- ===================== MAIN Menu Section ===================== -->
+       <h3 class="menu-category-title">🍽️ Mains</h3>
+      <div class="menu-grid" >
 
-      <div class="menu-card">
-        <img class="menu-card-img" src="assets/bacon croissants.jpg" alt="Bacon, Egg &amp; Cheese Croissants" />
-        <div class="menu-card-body">
-          <div class="menu-card-name">Bacon, Egg &amp; Cheese Croissants</div>
-          <div class="menu-card-desc">Savory bacon, eggs, and melted cheese tucked into a buttery croissant for a hearty breakfast.</div>
-          <div class="menu-card-footer">
-            <span class="price">$6</span>
-            <span class="tag-pill">Fan Favorite</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="menu-card">
-        <img class="menu-card-img" src="assets/happy cakes.jpg" alt="Happy Cakes" />
-        <div class="menu-card-body">
-          <div class="menu-card-name">Happy Cakes</div>
-          <div class="menu-card-desc">A sweet breakfast treat to start your morning on a happy note or enjoy alongside your favorite breakfast dish.</div>
-          <div class="menu-card-footer">
-            <span class="price">$6</span>
-            <span class="tag-pill">Fan Favorite</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===================== MAINS ===================== -->
-    <h3 class="menu-category-title" id="mains">🍽️ Mains</h3>
-    <div class="menu-grid">
-      <div class="menu-card">
-        <img class="menu-card-img" src="assets/ribs.png" alt="Half Rack of Ribs" />
+        <div class="menu-card">
+        <img class="menu-card-img" src="assets/ribs.png" alt="ribs" />
         <div class="menu-card-body">
           <div class="menu-card-name">Half Rack of Ribs</div>
-          <div class="menu-card-desc">Tender, flavorful ribs in a half-rack portion, perfect for enjoying on your own or pairing with your favorite sides.</div>
+          <div class="menu-card-desc">This is placeholder text for a dish and can be replaced with a real food description later.</div>
           <div class="menu-card-footer">
             <span class="price">$18</span>
             <span class="tag-pill">Fan Favorite</span>
@@ -135,11 +128,11 @@
         </div>
       </div>
 
-      <div class="menu-card">
-        <img class="menu-card-img" src="assets/ribs.png" alt="Full Rack of Ribs" />
+        <div class="menu-card">
+        <img class="menu-card-img" src="assets/ribs.png" alt="ribs" />
         <div class="menu-card-body">
           <div class="menu-card-name">Full Rack of Ribs</div>
-          <div class="menu-card-desc">A generous full rack of tender, flavorful ribs, perfect for sharing or satisfying a hearty appetite.</div>
+          <div class="menu-card-desc">This is placeholder text for a dish and can be replaced with a real food description later.</div>
           <div class="menu-card-footer">
             <span class="price">$38</span>
             <span class="tag-pill">Fan Favorite</span>
@@ -148,10 +141,10 @@
       </div>
 
       <div class="menu-card">
-        <img class="menu-card-img" src="assets/pork-shoulder.jpg" alt="Slow-Roasted Pork Shoulder" />
+        <img class="menu-card-img" src="assets/pork-shoulder.jpg" alt="Slow-roasted pork shoulder" />
         <div class="menu-card-body">
           <div class="menu-card-name">Slow-Roasted Pork Shoulder</div>
-          <div class="menu-card-desc">Juicy pork shoulder roasted low and slow until fork-tender, perfect for catering and family-style meals.</div>
+          <div class="menu-card-desc">Tender, juicy pork shoulder roasted low and slow until it falls apart. Available for catering and family-style orders.</div>
           <div class="menu-card-footer">
             <span class="price">$30</span>
             <span class="tag-pill">Catering Favorite</span>
@@ -160,10 +153,10 @@
       </div>
 
       <div class="menu-card">
-        <img class="menu-card-img" src="assets/alfredo.webp" alt="Vodka Sauce Alfredo" />
+        <img class="menu-card-img" src="assets/alfredo.webp" alt="ribs" />
         <div class="menu-card-body">
-          <div class="menu-card-name">Vodka Sauce Alfredo</div>
-          <div class="menu-card-desc">Pasta coated in a rich, creamy vodka Alfredo sauce for a comforting dish packed with flavor.</div>
+          <div class="menu-card-name">Vodka Sauce Alfredo </div>
+          <div class="menu-card-desc">This is placeholder text for a dish and can be replaced with a real food description later.</div>
           <div class="menu-card-footer">
             <span class="price">$18</span>
             <span class="tag-pill">Fan Favorite</span>
@@ -172,10 +165,10 @@
       </div>
 
       <div class="menu-card">
-        <img class="menu-card-img" src="assets/cajun.jpg" alt="Cajun Alfredo" />
+        <img class="menu-card-img" src="assets/cajun.jpg" alt="ribs" />
         <div class="menu-card-body">
-          <div class="menu-card-name">Cajun Alfredo</div>
-          <div class="menu-card-desc">Creamy Alfredo pasta with bold Cajun seasoning, bringing a little kick to a classic comfort dish.</div>
+          <div class="menu-card-name">Cajun Alfredo </div>
+          <div class="menu-card-desc">This is placeholder text for a dish and can be replaced with a real food description later.</div>
           <div class="menu-card-footer">
             <span class="price">$18</span>
             <span class="tag-pill">Fan Favorite</span>
@@ -184,10 +177,10 @@
       </div>
 
       <div class="menu-card">
-        <img class="menu-card-img" src="assets/burger.jpg" alt="Burger" />
+        <img class="menu-card-img" src="assets/burger.jpg" alt="Hearty stew" />
         <div class="menu-card-body">
           <div class="menu-card-name">Burger</div>
-          <div class="menu-card-desc">A juicy burger served on a bun, packed with savory flavor and perfect with your favorite side.</div>
+          <div class="menu-card-desc">Placeholder text for a menu item description, including ingredients, flavors, or preparation details.</div>
           <div class="menu-card-footer">
             <span class="price">$12</span>
             <span class="tag-pill">Seasonal</span>
@@ -196,10 +189,10 @@
       </div>
 
       <div class="menu-card">
-        <img class="menu-card-img" src="assets/double.jpg" alt="Double Burger" />
+        <img class="menu-card-img" src="assets/double.jpg" alt="Fresh sides" />
         <div class="menu-card-body">
           <div class="menu-card-name">Double Burger</div>
-          <div class="menu-card-desc">Twice the patties and plenty of savory flavor, made for those craving an extra-hearty burger.</div>
+          <div class="menu-card-desc">This is sample placeholder content intended to describe a food dish on a menu or website.</div>
           <div class="menu-card-footer">
             <span class="price">$18</span>
             <span class="tag-pill">Fan Favorite</span>
@@ -208,10 +201,10 @@
       </div>
 
       <div class="menu-card">
-        <img class="menu-card-img" src="assets/grilled.jpg" alt="Grilled Plates" />
+        <img class="menu-card-img" src="assets/grilled.jpg" alt="Grilled plate" />
         <div class="menu-card-body">
           <div class="menu-card-name">Grilled Plates</div>
-          <div class="menu-card-desc">A hearty grilled meal with rich, savory flavors, perfect for a satisfying lunch or dinner.</div>
+          <div class="menu-card-desc">This is placeholder text for a dish and can be replaced with a real food description later.</div>
           <div class="menu-card-footer">
             <span class="price">$14</span>
             <span class="tag-pill">Best Seller</span>
@@ -220,26 +213,30 @@
       </div>
 
       <div class="menu-card">
-        <img class="menu-card-img" src="assets/chicken wings.jpg" alt="Wings" />
+        <img class="menu-card-img" src="assets/chicken wings.jpg" alt="Wraps and rolls" />
         <div class="menu-card-body">
           <div class="menu-card-name">Wings</div>
-          <div class="menu-card-desc">Flavorful chicken wings made for sharing, snacking, or enjoying as a meal with your favorite sides.</div>
+          <div class="menu-card-desc">This is placeholder text for a dish description.</div>
           <div class="menu-card-footer">
             <span class="price">$10</span>
             <span class="tag-pill">Portable</span>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- ===================== SIDES ===================== -->
-    <h3 class="menu-category-title" id="sides">🥗 Sides</h3>
-    <div class="menu-grid">
-      <div class="menu-card">
-        <img class="menu-card-img" src="assets/corn.jpg" alt="Corn" />
+        
+      </div>  
+
+
+       <!-- ===================== Sides Menu Section ===================== -->
+      <h3 class="menu-category-title">🥗 Sides</h3>
+      <div class="menu-grid">
+
+        <div class="menu-card">
+        <img class="menu-card-img" src="assets/corn.jpg" alt="ribs" />
         <div class="menu-card-body">
           <div class="menu-card-name">Corn</div>
-          <div class="menu-card-desc">Sweet, tender corn that brings a touch of comfort and a little natural sweetness to any meal.</div>
+          <div class="menu-card-desc">side.</div>
           <div class="menu-card-footer">
             <span class="price">$6</span>
             <span class="tag-pill">Fan Favorite</span>
@@ -247,11 +244,11 @@
         </div>
       </div>
 
-      <div class="menu-card">
-        <img class="menu-card-img" src="assets/baked beans.jpg" alt="Family-Style Baked Beans" />
+        <div class="menu-card">
+        <img class="menu-card-img" src="assets/baked beans.jpg" alt="ribs" />
         <div class="menu-card-body">
-          <div class="menu-card-name">Family-Style Baked Beans</div>
-          <div class="menu-card-desc">Hearty baked beans with a rich, comforting flavor, perfect alongside ribs, burgers, and family-style meals.</div>
+          <div class="menu-card-name">Family Style Baked Beans</div>
+          <div class="menu-card-desc">This is placeholder text for a dish and can be replaced with a real food description later.</div>
           <div class="menu-card-footer">
             <span class="price">$6</span>
             <span class="tag-pill">Fan Favorite</span>
@@ -259,11 +256,11 @@
         </div>
       </div>
 
-      <div class="menu-card">
-        <img class="menu-card-img" src="assets/macncheese.jpg" alt="Mac and Cheese" />
+        <div class="menu-card">
+        <img class="menu-card-img" src="assets/macncheese.jpg" alt="ribs" />
         <div class="menu-card-body">
           <div class="menu-card-name">Mac and Cheese</div>
-          <div class="menu-card-desc">Tender pasta in a rich, creamy cheese sauce, a classic comfort-food side for any meal.</div>
+          <div class="menu-card-desc">This is placeholder text for a dish and can be replaced with a real food description later.</div>
           <div class="menu-card-footer">
             <span class="price">$6</span>
             <span class="tag-pill">Fan Favorite</span>
@@ -271,18 +268,31 @@
         </div>
       </div>
 
-      <div class="menu-card">
-        <img class="menu-card-img" src="assets/mixed veggies.jpg" alt="Mixed Veggies" />
+        <div class="menu-card">
+        <img class="menu-card-img" src="assets/mixed veggies.jpg" alt="ribs" />
         <div class="menu-card-body">
           <div class="menu-card-name">Mixed Veggies</div>
-          <div class="menu-card-desc">A colorful medley of vegetables that brings a lighter, flavorful balance to your favorite main dish.</div>
+          <div class="menu-card-desc">This is placeholder text for a dish and can be replaced with a real food description later.</div>
           <div class="menu-card-footer">
             <span class="price">$6</span>
             <span class="tag-pill">Fan Favorite</span>
           </div>
         </div>
       </div>
-    </div>
+
+        <div class="menu-card">
+        <img class="menu-card-img" src="assets/potato-wedges.jpg" alt="Seasoned potato wedges" />
+        <div class="menu-card-body">
+          <div class="menu-card-name">Seasoned Potato Wedges</div>
+          <div class="menu-card-desc">Crispy, golden potato wedges seasoned Jay's way — perfect alongside ribs, wings, or a burger.</div>
+          <div class="menu-card-footer">
+            <span class="price">$6</span>
+            <span class="tag-pill">New Side</span>
+          </div>
+        </div>
+      </div>
+
+      </div>
   </section>
 
   <!-- ===================== ABOUT ===================== -->
@@ -360,18 +370,17 @@
     </div>
 
     <form class="contact-form" id="contactForm">
-      <input type="text" name="name" autocomplete="name" aria-label="Your name" placeholder="Your name" required />
-      <input type="text" name="contact" aria-label="Phone or email" placeholder="Phone or email" required />
+      <input type="text" name="name" placeholder="Your name" required />
+      <input type="text" name="contact" placeholder="Phone or email" required />
       <button type="submit" class="btn-light">Send Message</button>
     </form>
 
-    <p class="form-success" id="formSuccess" role="status">Online messaging is not connected yet. Please call or email us to place your order.</p>
+    <p class="form-success" id="formSuccess">Thanks! We'll be in touch soon. 🍽️</p>
   </section>
 
   <!-- ===================== FOOTER ===================== -->
   <footer>
-    <p>© 2026 <span>JWhite</span>. Made with love. All rights reserved.</p>
-    <p class="developer-credit">Designed &amp; developed by <span>@kiko-lprh</span></p>
+    <p>© 2026 <span>Jwhite</span>. Made with love. All rights reserved.</p>
   </footer>
 
   <script src="main.js"></script>
